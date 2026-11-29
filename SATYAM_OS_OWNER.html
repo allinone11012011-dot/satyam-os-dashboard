@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Satyam OS — Owner Dashboard</title>
+<style>
+:root{font-family:Inter,system-ui,Arial,sans-serif;color:#172033;background:#f3f6fc}
+*{box-sizing:border-box}body{margin:0}.wrap{max-width:920px;margin:auto;padding:22px}
+header{padding:22px;border-radius:22px;background:linear-gradient(130deg,#10244b,#2563eb);color:white}
+h1{margin:0 0 6px;font-size:26px}header p{margin:0;color:#dbeafe}
+.card{background:white;border:1px solid #e5eaf3;border-radius:18px;padding:18px;margin-top:16px;box-shadow:0 6px 22px #14264a0b}
+h2{font-size:18px;margin:0 0 14px}label{display:block;font-size:13px;font-weight:650;margin:12px 0 6px;color:#34415a}
+input,select,button{font:inherit}input,select{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:10px;background:white}
+button{border:0;border-radius:10px;padding:11px 15px;background:#2563eb;color:white;font-weight:700;cursor:pointer;margin:10px 8px 0 0}
+button.secondary{background:#e8eefb;color:#1d3d7a}button.danger{background:#b42318}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.muted{color:#64748b;font-size:13px}
+.status{padding:10px 12px;border-radius:10px;background:#eff6ff;color:#1e40af;margin-top:12px;white-space:pre-wrap}
+.item{padding:12px;border:1px solid #e5eaf3;border-radius:12px;margin-top:10px;overflow-wrap:anywhere}
+.hidden{display:none}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+@media(max-width:620px){.wrap{padding:12px}.grid{grid-template-columns:1fr}header{padding:18px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><h1>Satyam OS Owner Dashboard</h1><p>Private publishing and browser configuration control</p></header>
+
+<section class="card" id="loginCard">
+<h2>Owner sign in</h2>
+<p class="muted">Sign in with the owner email/password you created in Firebase Authentication. Never share your password.</p>
+<label for="email">Owner email</label><input id="email" type="email" autocomplete="username">
+<label for="password">Password</label>
+<div class="row" style="align-items:stretch">
+  <input id="password" type="password" autocomplete="current-password" style="flex:1;min-width:0">
+  <button type="button" class="secondary" id="togglePassword" aria-label="Show password" aria-pressed="false" style="margin:0;white-space:nowrap">Show</button>
+</div>
+<button id="loginBtn">Sign in</button>
+<div id="loginStatus" class="status">Not signed in.</div>
+</section>
+
+<div id="app" class="hidden">
+<section class="card">
+<div class="row" style="justify-content:space-between"><h2>Browser settings</h2><button class="secondary" id="refreshBtn">Reload from cloud</button></div>
+<div class="grid">
+<div><label for="browserName">Browser name</label><input id="browserName"></div>
+<div><label for="homepageUrl">Homepage URL</label><input id="homepageUrl" type="url"></div>
+<div><label for="defaultSearchEngine">Default search engine</label><select id="defaultSearchEngine"><option>Google</option><option>Bing</option><option>DuckDuckGo</option></select></div>
+<div><label for="logoUrl">Logo image URL (HTTPS)</label><input id="logoUrl" type="url" placeholder="https://..."></div>
+<div><label for="accentColor">Accent colour</label><input id="accentColor" type="color" value="#2563EB"></div>
+<div><label for="backgroundColor">Background colour</label><input id="backgroundColor" type="color" value="#FFFFFF"></div>
+</div>
+<button id="saveConfigBtn">Publish browser settings</button>
+<p class="muted">Changes appear in the Android browser only after its remote-configuration feature is implemented.</p>
+</section>
+
+<section class="card">
+<h2>Creator Hub — publish a link</h2>
+<p class="muted">This first version publishes HTTPS links only. It does not upload APKs, games or images as files. File storage will be connected separately.</p>
+<div class="grid">
+<div><label for="itemTitle">Title</label><input id="itemTitle" placeholder="My game"></div>
+<div><label for="itemType">Content type</label><select id="itemType"><option value="game">Game</option><option value="app">App</option><option value="website">Website</option><option value="image">Image</option><option value="social">Social link</option><option value="other">Other</option></select></div>
+</div>
+<label for="itemUrl">HTTPS link</label><input id="itemUrl" type="url" placeholder="https://example.com">
+<label for="itemDescription">Description (optional)</label><input id="itemDescription" placeholder="Short description">
+<button id="publishItemBtn">Publish to Creator Hub</button>
+<div id="itemsList"></div>
+</section>
+<section class="card">
+<h2>Session</h2><button class="danger" id="logoutBtn">Sign out</button>
+<div id="appStatus" class="status">Connected dashboard.</div>
+</section>
+</div>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-database-compat.js"></script>
+<script>
+const firebaseConfig = {
+  apiKey: "AIzaSyCcQg3WeMDRCV1f35TIPkewv8mCXfQnnL4",
+  authDomain: "satyam-os.firebaseapp.com",
+  databaseURL: "https://satyam-os-default-rtdb.firebaseio.com",
+  projectId: "satyam-os",
+  storageBucket: "satyam-os.firebasestorage.app",
+  messagingSenderId: "70457960303",
+  appId: "1:70457960303:web:282bf71f59059afd89ea9a",
+  measurementId: "G-ZBX25M6L6L"
+};
+firebase.initializeApp(firebaseConfig);
+const auth=firebase.auth(), db=firebase.database();
+const $=id=>document.getElementById(id);
+const show=(id,on)=>$(id).classList.toggle("hidden",!on);
+function status(id,msg){$(id).textContent=msg}
+function validHttps(v){try{return new URL(v).protocol==="https:"}catch(e){return false}}
+function slug(v){return v.trim().toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,48)||"item"}
+async function loadConfig(){
+ const snap=await db.ref("public/config").get();
+ const c=snap.val()||{};
+ $("browserName").value=c.browserName||"Satyam OS";
+ $("homepageUrl").value=c.homepageUrl||"https://www.google.com";
+ $("defaultSearchEngine").value=c.defaultSearchEngine||"Google";
+ $("logoUrl").value=c.logoUrl||"";
+ $("accentColor").value=c.theme?.accentColor||"#2563EB";
+ $("backgroundColor").value=c.theme?.backgroundColor||"#FFFFFF";
+ await loadItems();
+ status("appStatus","Loaded settings and Creator Hub items from Firebase.");
+}
+async function loadItems(){
+ const snap=await db.ref("public/creatorHub/items").get();
+ const data=snap.val()||{};
+ const list=$("itemsList"); list.innerHTML="<h2 style='margin-top:18px'>Published items</h2>";
+ const entries=Object.entries(data);
+ if(!entries.length){list.innerHTML+="<p class='muted'>No published items yet.</p>";return}
+ entries.forEach(([key,item])=>{
+  const div=document.createElement("div");div.className="item";
+  const title=document.createElement("strong");title.textContent=item.title||"Untitled";
+  const info=document.createElement("p");info.className="muted";info.textContent=(item.type||"item")+" · "+(item.url||"");
+  const del=document.createElement("button");del.className="danger";del.textContent="Delete";del.onclick=async()=>{if(confirm("Delete this published item?")){await db.ref("public/creatorHub/items/"+key).remove();await loadItems()}};
+  div.append(title,info,del);list.append(div);
+ });
+}
+$("togglePassword").onclick=()=>{
+ const input=$("password"),btn=$("togglePassword");
+ const reveal=input.type==="password";
+ input.type=reveal?"text":"password";
+ btn.textContent=reveal?"Hide":"Show";
+ btn.setAttribute("aria-label",reveal?"Hide password":"Show password");
+ btn.setAttribute("aria-pressed",String(reveal));
+};
+$("loginBtn").onclick=async()=>{
+ const btn=$("loginBtn");
+ btn.disabled=true;btn.textContent="Signing in…";
+ try{
+  await auth.signInWithEmailAndPassword($("email").value.trim(),$("password").value);
+  status("loginStatus","Sign-in successful. Opening dashboard…");
+ }catch(e){
+  status("loginStatus","Sign-in failed: "+(e.code||"unknown error")+" — "+e.message);
+ }finally{
+  btn.disabled=false;btn.textContent="Sign in";
+ }
+};
+auth.onAuthStateChanged(async user=>{
+ show("loginCard",!user);show("app",!!user);
+ if(user){try{await loadConfig()}catch(e){status("appStatus","Could not load data: "+e.message)}}
+});
+$("saveConfigBtn").onclick=async()=>{
+ try{
+  const home=$("homepageUrl").value.trim(),logo=$("logoUrl").value.trim();
+  if(!validHttps(home))throw Error("Homepage must be a valid HTTPS URL.");
+  if(logo&&!validHttps(logo))throw Error("Logo URL must be HTTPS.");
+  const old=(await db.ref("public/config").get()).val()||{};
+  const engines=old.searchEngines||{
+   google:{name:"Google",searchUrl:"https://www.google.com/search?q={query}"},
+   bing:{name:"Bing",searchUrl:"https://www.bing.com/search?q={query}"},
+   duckduckgo:{name:"DuckDuckGo",searchUrl:"https://duckduckgo.com/?q={query}"}
+  };
+  const selected=$("defaultSearchEngine").value;
+  await db.ref("public/config").update({
+   configVersion:(Number(old.configVersion)||1)+1,
+   browserName:$("browserName").value.trim()||"Satyam OS",
+   homepageUrl:home,logoUrl:logo,defaultSearchEngine:selected,
+   searchEngines:engines,
+   theme:{mode:"light",accentColor:$("accentColor").value,backgroundColor:$("backgroundColor").value}
+  });
+  status("appStatus","Browser settings published successfully.");
+ }catch(e){status("appStatus","Publish failed: "+e.message)}
+};
+$("publishItemBtn").onclick=async()=>{
+ try{
+  const title=$("itemTitle").value.trim(),url=$("itemUrl").value.trim();
+  if(!title)throw Error("Enter a title.");
+  if(!validHttps(url))throw Error("Only valid HTTPS links are accepted in this version.");
+  const key=slug(title)+"-"+Date.now();
+  await db.ref("public/creatorHub/items/"+key).set({
+   title,type:$("itemType").value,url,
+   description:$("itemDescription").value.trim(),
+   publishedAt:Date.now(),status:"published"
+  });
+  $("itemTitle").value="";$("itemUrl").value="";$("itemDescription").value="";
+  await loadItems();status("appStatus","Published to Creator Hub.");
+ }catch(e){status("appStatus","Publish failed: "+e.message)}
+};
+$("refreshBtn").onclick=()=>loadConfig().catch(e=>status("appStatus",e.message));
+$("logoutBtn").onclick=()=>auth.signOut();
+</script>
+</body>
+</html>
