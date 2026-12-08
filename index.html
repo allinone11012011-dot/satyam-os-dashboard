@@ -254,9 +254,9 @@ th{background:#111e35;color:#91a6ca}td{color:#c7d4ee}th,td{border-color:#263654}
             <small id="metricUpdated">Last updated: —</small>
           </div>
           <div class="card metric">
-            <div class="label">Registered devices</div>
+            <div class="label">Active browser users</div>
             <strong id="metricDevices">0</strong>
-            <small id="metricBlocked">0 blocked devices</small>
+            <small id="metricBlocked">0 blocked · 0 registered</small>
           </div>
           <div class="card metric">
             <div class="label">Browser status</div>
@@ -662,8 +662,8 @@ th{background:#111e35;color:#91a6ca}td{color:#c7d4ee}th,td{border-color:#263654}
         <div class="pagehead">
           <div>
             <h1>Device Control Center</h1>
-            <div class="note warn">Device controls depend on Firebase rules allowing the authenticated owner to read and update /devices. The current Stage 1 rules do not grant /devices access, so this panel may show a permission error until that path is reviewed and secured.</div>
-            <p>Live view of devices registered under <code>public/devices</code> or <code>devices</code>.</p>
+            <div class="note warn">Device presence and per-device blocking require Firebase Realtime Database rules for /devices. Only the owner dashboard should be allowed to change the blocked flag; the signed-in browser writes its own account and heartbeat fields.</div>
+            <p>Live view of signed-in Google accounts, device models, app versions, last-seen time, and per-device access controls under <code>/devices</code>.</p>
           </div>
         </div>
 
@@ -966,8 +966,9 @@ function startRealtimeSync() {
     currentDevices = snap.val() || {};
     const list = Object.values(currentDevices);
     const blocked = list.filter(d => d.blocked).length;
-    $('metricDevices').textContent = list.length;
-    $('metricBlocked').textContent = `${blocked} blocked devices`;
+    const active = list.filter(d => !d.blocked && Number(d.lastSeen) > 0 && Date.now() - Number(d.lastSeen) <= 5 * 60 * 1000).length;
+    $('metricDevices').textContent = active;
+    $('metricBlocked').textContent = `${blocked} blocked · ${list.length} registered`;
     renderDevices();
   });
 }
@@ -1064,15 +1065,18 @@ function renderDevices() {
     return;
   }
   const table = document.createElement('table');
-  table.innerHTML = '<thead><tr><th>DEVICE ID / MODEL</th><th>APP VERSION</th><th>LAST SEEN</th><th>STATUS</th><th>CONTROL</th></tr></thead>';
+  table.innerHTML = '<thead><tr><th>GOOGLE ACCOUNT</th><th>DEVICE</th><th>APP VERSION</th><th>LAST SEEN</th><th>STATUS</th><th>CONTROL</th></tr></thead>';
   const body = document.createElement('tbody');
   entries.forEach(([id, d]) => {
     const tr = document.createElement('tr');
-    tr.innerHTML = `<td><b>${esc(d.model || 'Android Client')}</b><br><small style="color:#8290a4">${esc(id)}</small></td><td>${esc(d.appVersion || '—')}</td><td>${esc(fmtTime(d.lastSeen))}</td><td><span class="tag ${d.blocked ? 'off' : 'pin'}">${d.blocked ? 'Blocked' : 'Active'}</span></td>`;
+    const online = !d.blocked && Number(d.lastSeen) > 0 && Date.now() - Number(d.lastSeen) <= 5 * 60 * 1000;
+    const status = d.blocked ? 'Blocked' : online ? 'Active' : 'Offline';
+    const statusClass = d.blocked ? 'off' : online ? 'pin' : '';
+    tr.innerHTML = `<td><b>${esc(d.displayName || "Google account")}</b><br><small style="color:#8290a4">${esc(d.email || "Email not reported")}</small><br><small style="color:#8290a4">UID: ${esc(d.uid || "—")}</small></td><td><b>${esc(d.model || "Android Client")}</b><br><small style="color:#8290a4">${esc(id)}</small></td><td>${esc(d.appVersion || "—")}</td><td>${esc(fmtTime(d.lastSeen))}</td><td><span class="tag ${statusClass}">${status}</span></td>`;
     const tdAct = document.createElement('td');
     const btn = document.createElement('button');
     btn.className = d.blocked ? 'secondary sm' : 'danger sm';
-    btn.textContent = d.blocked ? 'Unblock' : 'Block';
+    btn.textContent = d.blocked ? 'Unblock device' : 'Block device';
     btn.onclick = () => db.ref('devices/' + id).update({ blocked: !d.blocked, updatedAt: Date.now() });
     tdAct.append(btn);
     tr.append(tdAct);
