@@ -796,7 +796,7 @@ document.querySelectorAll('[data-jump]').forEach(b => b.addEventListener('click'
 $('menuBtn').onclick = () => $('sidebar').classList.toggle('open');
 
 function applyLogos() {
-  const brandLogo = uiSettings.customLogo || cloudConfig.logoUrl || (cloudConfig.branding && cloudConfig.branding.logoUrl) || '';
+  const brandLogo = uiSettings.customLogo || cloudConfig.logoUrl || (cloudConfig.branding && cloudConfig.branding.logoUrl) || 'https://raw.githubusercontent.com/allinone11012011-dot/satyam-os-android/main/app/src/main/res/mipmap-nodpi/ic_launcher.webp';
   const name = uiSettings.dashTitle || cloudConfig.browserName || 'Satyam OS';
   const letter = (name.trim()[0] || 'S').toUpperCase();
 
@@ -920,7 +920,7 @@ function startRealtimeSync() {
     $('maintenanceMessage').value = c.maintenanceMessage || '';
 
     $('logoUrl').value = c.logoUrl || brand.logoUrl || '';
-    $('appIconUrl').value = brand.appIconUrl || '';
+    $('appIconUrl').value = brand.appIconUrl || 'https://raw.githubusercontent.com/allinone11012011-dot/satyam-os-android/main/app/src/main/res/mipmap-nodpi/ic_launcher.webp';
     $('splashUrl').value = brand.splashUrl || '';
     $('brandBackgroundUrl').value = brand.backgroundUrl || '';
 
