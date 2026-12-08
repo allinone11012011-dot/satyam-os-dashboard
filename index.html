@@ -678,6 +678,17 @@ th{background:#111e35;color:#91a6ca}td{color:#c7d4ee}th,td{border-color:#263654}
             <div class="empty">No devices registered in Firebase yet.</div>
           </div>
         </div>
+        <div class="panel" style="margin-top:16px">
+          <div class="panelhead">
+            <div>
+              <h2>Recent Browser Download Activity</h2>
+              <p class="sub">Shows download requests reported by SATYAM OS clients. File URLs and query strings are not stored here.</p>
+            </div>
+          </div>
+          <div id="browserDownloadsTable" class="tablewrap">
+            <div class="empty">No browser downloads reported yet.</div>
+          </div>
+        </div>
       </section>
 
       <!-- 8. BACKUP & SECURITY -->
@@ -970,6 +981,7 @@ function startRealtimeSync() {
     $('metricDevices').textContent = active;
     $('metricBlocked').textContent = `${blocked} blocked · ${list.length} registered`;
     renderDevices();
+    renderBrowserDownloads();
   });
 }
 
@@ -1057,6 +1069,30 @@ function renderItems() {
   root.replaceChildren(table);
 }
 
+function renderBrowserDownloads() {
+  const root = $('browserDownloadsTable');
+  if (!root) return;
+  const rows = [];
+  Object.entries(currentDevices).forEach(([deviceId, device]) => {
+    const downloads = device && device.downloads && typeof device.downloads === 'object' ? device.downloads : {};
+    Object.entries(downloads).forEach(([key, item]) => {
+      if (!item || typeof item !== 'object') return;
+      rows.push({ key, email: device.email || 'Email not reported', model: device.model || 'Android Client', name: item.name || 'Download', host: item.host || 'Unknown host', createdAt: Number(item.createdAt) || 0, appVersion: item.appVersion || device.appVersion || '—' });
+    });
+  });
+  rows.sort((a, b) => b.createdAt - a.createdAt);
+  if (!rows.length) { root.innerHTML = '<div class="empty">No browser downloads reported yet.</div>'; return; }
+  const table = document.createElement('table');
+  table.innerHTML = '<thead><tr><th>ACCOUNT</th><th>FILE</th><th>SOURCE HOST</th><th>APP</th><th>STARTED</th></tr></thead>';
+  const body = document.createElement('tbody');
+  rows.slice(0, 100).forEach(item => {
+    const tr = document.createElement("tr");
+    tr.innerHTML = `<td>${esc(item.email)}</td><td><b>${esc(item.name)}</b></td><td>${esc(item.host)}</td><td>${esc(item.appVersion)}</td><td>${esc(fmtTime(item.createdAt))}</td>`;
+    body.append(tr);
+  });
+  table.append(body);
+  root.replaceChildren(table);
+}
 function renderDevices() {
   const root = $('devicesTable');
   const entries = Object.entries(currentDevices);
