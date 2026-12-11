@@ -487,6 +487,11 @@ th{background:rgba(19,39,82,.7)!important;color:#a9c7ee!important}td{color:#d4e2
           <div class="actions"><button id="savePremiumControlsBtn">Save Premium restrictions</button></div><div id="premiumControlsStatus" class="status"></div>
         </div>
         <div class="panel">
+          <h2>Premium purchase information</h2><p class="sub">This link is only a redirect. You handle every purchase and decide manually who gets Premium.</p>
+          <div class="grid2" style="margin-top:12px"><div class="field"><label>Telegram purchase / contact link (optional)</label><input id="premiumTelegramLink" type="url" placeholder="https://t.me/yourusername"></div></div>
+          <div class="actions"><button id="savePremiumLinkBtn">Save Telegram link</button></div><div id="premiumLinkStatus" class="status"></div>
+        </div>
+        <div class="panel">
           <h2>Add / update a Premium user</h2><p class="sub">Enter the Firebase UID of the account you have manually approved. No payment or expiry logic is involved.</p>
           <div class="grid3" style="margin-top:12px">
             <div class="field"><label>Firebase UID *</label><input id="premiumUid" maxlength="128" placeholder="Firebase user UID"></div>
@@ -1019,6 +1024,7 @@ function startRealtimeSync() {
     $('backgroundColor').value = t.backgroundColor || '#ffffff';
     $('themeMode').value = t.mode || 'light';
     $('browserAnnouncement').value = c.announcement || '';
+    $('premiumTelegramLink').value = c.premiumLinks && c.premiumLinks.telegram || '';
     $('youtubeLink').value = c.socialLinks && c.socialLinks.youtube || '';
     $('instagramLink').value = c.socialLinks && c.socialLinks.instagram || '';
     $('premiumMasterEnable').checked = !!(c.premiumControls && c.premiumControls.enabled);
@@ -1319,6 +1325,14 @@ $('savePremiumControlsBtn').onclick = async () => {
   await db.ref('public/config/premiumControls').set({enabled:$('premiumMasterEnable').checked,features,updatedAt:Date.now()});
   msg('premiumControlsStatus','Premium restriction settings saved.'); 
  } catch(e){msg('premiumControlsStatus','Save failed: '+e.message)}
+};
+$('savePremiumLinkBtn').onclick = async () => {
+ try {
+  const url=$('premiumTelegramLink').value.trim();
+  if(url){const u=new URL(url);const host=u.hostname.toLowerCase();if(u.protocol!=='https:'||!(host==='t.me'||host.endsWith('.t.me')||host==='telegram.me'||host.endsWith('.telegram.me')))throw Error('Use an HTTPS Telegram t.me or telegram.me link.')}
+  await db.ref('public/config/premiumLinks').update({telegram:url,updatedAt:Date.now()});
+  msg('premiumLinkStatus','Telegram purchase link saved. Payments and Premium approval remain manual.');
+ }catch(e){msg('premiumLinkStatus','Could not save link: '+e.message)}
 };
 $('savePremiumUserBtn').onclick = async () => {
  try {
