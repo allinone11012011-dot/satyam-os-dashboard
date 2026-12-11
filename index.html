@@ -325,6 +325,11 @@ th{background:rgba(19,39,82,.7)!important;color:#a9c7ee!important}td{color:#d4e2
           </div>
           <div id="overviewStatus" class="status">Listening to Firebase real-time stream…</div>
         </div>
+        <div class="panel">
+          <div class="panelhead"><div><h2>Performance & API Health</h2><p class="sub">Test independent Firebase reads concurrently, compare response times, and spot slow or permission-blocked services.</p></div><button class="secondary" id="runApiDiagnosticsBtn" type="button">Run parallel check</button></div>
+          <div id="apiDiagnosticsStatus" class="status" role="status">No diagnostic run yet.</div>
+          <div id="apiDiagnosticsResults" class="grid3" aria-live="polite"></div>
+        </div>
       </section>
 
       <!-- 2. CONTENT & PUBLISHING -->
@@ -1326,6 +1331,35 @@ function updateLivePreview() {
   }).join('');
 }
 
+async function runApiDiagnostics(){
+ const status=$('apiDiagnosticsStatus'),root=$('apiDiagnosticsResults'),button=$('runApiDiagnosticsBtn');
+ if(!db||!status||!root)return;
+ button.disabled=true;status.textContent='Running concurrent Firebase reads…';root.replaceChildren();
+ const checks=[
+  ['Remote config','public/config'],
+  ['Creator Hub','public/creatorHub/items'],
+  ['Notifications','public/notifications'],
+  ['Connected users','devices'],
+  ['Premium requests','premiumRequests']
+ ];
+ const results=await Promise.all(checks.map(async([label,path])=>{
+  const started=performance.now();
+  try{
+   const snap=await db.ref(path).once('value');
+   return {label,path,ok:true,ms:Math.round(performance.now()-started),count:snap.numChildren()};
+  }catch(error){return {label,path,ok:false,ms:Math.round(performance.now()-started),error:error.code||error.message||'Unavailable'};}
+ }));
+ results.forEach(result=>{
+  const card=document.createElement('div');card.className='card';card.style.padding='12px';card.style.minWidth='0';
+  const title=document.createElement('b');title.textContent=result.label;
+  const time=document.createElement('div');time.style.fontSize='22px';time.style.margin='6px 0';time.textContent=result.ok?result.ms+' ms':'Blocked';
+  const detail=document.createElement('small');detail.style.overflowWrap='anywhere';detail.textContent=result.ok?result.count+' records/items':'Permission or network: '+result.error;
+  card.append(title,time,detail);root.append(card);
+ });
+ const ok=results.filter(x=>x.ok).length;
+ status.textContent='Parallel check complete: '+ok+'/'+results.length+' paths responded. Independent reads were run together, not one after another.';
+ button.disabled=false;
+}
 function startRealtimeSync() {
   if (listenersAttached) return;
   listenersAttached = true;
@@ -1990,6 +2024,7 @@ function resetIdleTimer() {
 });
 document.addEventListener('visibilitychange', () => { if (!document.hidden) resetIdleTimer(); });
 
+$('runApiDiagnosticsBtn').addEventListener('click',runApiDiagnostics);
 auth.onAuthStateChanged(user => {
   showApp(user);
   if (user) { startRealtimeSync(); resetIdleTimer(); }
