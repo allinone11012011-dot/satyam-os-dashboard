@@ -31,12 +31,15 @@
       ".write": "auth != null && auth.token.admin === true"
     },
     "premiumRequests": {
-      ".read": "auth != null && auth.token.admin === true"
+      ".read": "auth != null && auth.token.admin === true",
+      ".write": "auth != null && auth.token.admin === true"
     },
     "premiumRequestState": {
-      ".read": "auth != null && auth.token.admin === true"
+      ".read": "auth != null && auth.token.admin === true",
+      ".write": "auth != null && auth.token.admin === true"
     },
     "devices": {
+      ".read": "auth != null && auth.token.admin === true",
       "$deviceId": {
         ".read": "auth != null && (auth.token.admin === true || !data.exists() || data.child('uid').val() === auth.uid)",
         ".write": "auth != null && (auth.token.admin === true || (newData.child('uid').val() === auth.uid && (!data.exists() || (data.child('uid').val() === auth.uid && newData.child('blocked').val() === data.child('blocked').val()))))"
