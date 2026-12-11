@@ -929,7 +929,7 @@ function applyLogos() {
   ['loginLogoMark', 'sideLogoMark', 'topAvatar'].forEach(id => {
     const el = $(id);
     if (!el) return;
-    if ((brandLogo && validHttps(brandLogo)) || (typeof brandLogo === 'string' && /^data:image\\/webp;base64,[A-Za-z0-9+/=]+$/.test(brandLogo))) {
+    if ((brandLogo && validHttps(brandLogo)) || (typeof brandLogo === 'string' && brandLogo.startsWith('data:image/webp;base64,') && /^[A-Za-z0-9+/=]+$/.test(brandLogo.slice(23)))) {
       const img = document.createElement('img');
       img.alt = 'SATYAM OS logo';
       img.src = brandLogo;
