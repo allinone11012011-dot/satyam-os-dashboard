@@ -1,0 +1,46 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "public": {
+      "config": {
+        ".read": true,
+        ".write": "auth != null && auth.token.admin === true"
+      },
+      "creatorHub": {
+        "items": {
+          ".read": true,
+          ".write": "auth != null && auth.token.admin === true"
+        }
+      },
+      "notifications": {
+        ".read": true,
+        "$id": {
+          ".write": "auth != null && auth.token.admin === true"
+        }
+      },
+      "premiumStatus": {
+        "$uid": {
+          ".read": "auth != null && (auth.uid === $uid || auth.token.admin === true)",
+          ".write": "auth != null && auth.token.admin === true"
+        }
+      }
+    },
+    "owner": {
+      ".read": "auth != null && auth.token.admin === true",
+      ".write": "auth != null && auth.token.admin === true"
+    },
+    "premiumRequests": {
+      ".read": "auth != null && auth.token.admin === true"
+    },
+    "premiumRequestState": {
+      ".read": "auth != null && auth.token.admin === true"
+    },
+    "devices": {
+      "$deviceId": {
+        ".read": "auth != null && (auth.token.admin === true || data.child('uid').val() === auth.uid)",
+        ".write": "auth != null && (auth.token.admin === true || (newData.child('uid').val() === auth.uid && (!data.exists() || (data.child('uid').val() === auth.uid && newData.child('blocked').val() === data.child('blocked').val()))))"
+      }
+    }
+  }
+}

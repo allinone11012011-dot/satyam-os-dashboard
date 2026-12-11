@@ -156,6 +156,38 @@ th{background:#111e35;color:#91a6ca}td{color:#c7d4ee}th,td{border-color:#263654}
 .pill{background:#12382f;color:#75e6bd}.pill.warnpill{background:#3a2e19;color:#f7d58c}.pill.dangerpill{background:#3a1d2a;color:#ff9bad}
 .section.active{animation:sectionIn .22s ease-out}@keyframes sectionIn{from{opacity:.65;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+ 
+/* SATYAM OS branded glass control room */
+body{background:radial-gradient(ellipse at 12% 8%,rgba(45,83,218,.24),transparent 32%),radial-gradient(ellipse at 86% 78%,rgba(172,46,196,.16),transparent 30%),#050918!important;color:#eaf2ff}
+.sidebar{background:linear-gradient(180deg,rgba(5,12,34,.88),rgba(8,15,39,.76))!important;border-right:1px solid rgba(98,183,255,.22);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px)}
+.brandmark{background:linear-gradient(140deg,rgba(22,205,241,.2),rgba(106,60,206,.25))!important;border:1px solid rgba(122,211,255,.4);box-shadow:0 0 24px rgba(53,171,255,.16)}
+.brandmark img{object-fit:contain!important;padding:3px;background:rgba(5,12,34,.28)}
+#loginLogoMark{width:190px;height:72px;border-radius:14px;margin:0 auto 14px;background:rgba(5,12,34,.3)!important}
+#loginLogoMark img{object-fit:contain!important;padding:4px}
+.topbar{background:rgba(8,17,44,.68)!important;color:#edf6ff;border-bottom:1px solid rgba(116,178,255,.2);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px)}
+.topbar small{color:#9eb5da!important}
+.card,.panel{background:linear-gradient(145deg,rgba(20,38,81,.54),rgba(10,18,46,.68))!important;border:1px solid rgba(117,176,255,.2)!important;box-shadow:0 18px 46px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.07)!important;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
+.metric .label,.metric small,.panel p.sub,.pagehead p{color:#a5b9df!important}
+.pagehead h1,.panel h2,.metric strong{color:#eef6ff}
+.field label{color:#bdd1f4!important}
+.field input,.field select,.field textarea,.filterbar input,.filterbar select{background:rgba(4,12,34,.72)!important;color:#eef6ff!important;border:1px solid rgba(117,185,255,.28)!important}
+.field input::placeholder,.field textarea::placeholder,.filterbar input::placeholder{color:#7f94b8}
+.checkrow{background:rgba(8,22,52,.62)!important;border:1px solid rgba(112,174,255,.23)!important;color:#dbe8ff!important}
+.note{background:rgba(15,50,89,.45)!important;border:1px solid rgba(86,186,255,.22)!important;color:#cfe8ff!important}
+.asset-card{background:rgba(7,19,48,.52)!important;border:1px solid rgba(113,177,255,.2)!important}
+.asset-preview{background:rgba(7,16,40,.6)!important;border-color:rgba(117,184,255,.28)!important;color:#a9c4ed!important}
+.phone-frame{border-color:#263e70!important;background:#040a21!important}.phone-notch{background:#040a21!important}
+.loginbox{background:linear-gradient(145deg,rgba(20,40,84,.8),rgba(6,13,38,.88))!important;border:1px solid rgba(104,189,255,.28)!important;color:#eff7ff;backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px)}
+.loginbox p,.footerline{color:#a9bbdc!important}
+button{background:linear-gradient(110deg,#256edb,#7945d7)!important;color:#fff!important;border:1px solid rgba(123,208,255,.25)!important}
+button.secondary,button.outline{background:rgba(23,55,100,.62)!important;color:#d9ecff!important;border:1px solid rgba(109,193,255,.27)!important}
+button.danger{background:rgba(113,34,65,.62)!important;color:#ffb5c4!important}
+th{background:rgba(19,39,82,.7)!important;color:#a9c7ee!important}td{color:#d4e2fa!important;border-color:rgba(128,174,232,.14)!important}
+.tag{background:rgba(28,105,153,.35)!important;color:#8fe7ff!important}
+.status{color:#abd0f7!important}
+.nav button{color:#bfceeb}.nav button.active,.nav button:hover{background:rgba(86,146,232,.2)!important;border:1px solid rgba(114,186,255,.22)!important}
+.phone-tile{border-color:rgba(114,186,255,.2)!important}
+@media(max-width:740px){.content{padding:14px!important}.topbar{padding:0 14px!important}.panel{padding:16px!important}}
 </style>
 </head>
 <body>
@@ -196,9 +228,11 @@ th{background:#111e35;color:#91a6ca}td{color:#c7d4ee}th,td{border-color:#263654}
     <div class="navlabel">WORKSPACE</div>
     <nav class="nav">
       <button class="active" data-section="overview"><span>◫</span> Overview</button>
-      <button data-section="content"><span>▣</span> Personal Page & Games</button>
+      <button data-section="content"><span>▣</span> Creator Hub & Content</button>
       <button data-section="browser"><span>⌘</span> Browser Customizer</button>
       <button data-section="branding"><span>◈</span> Logo & Branding</button>
+      <button data-section="notifications"><span>♧</span> Notifications & Broadcast</button>
+      <button data-section="premium"><span>★</span> Premium Access</button>
     </nav>
     <div class="navlabel">SYSTEM & CONTROLS</div>
     <nav class="nav">
@@ -273,7 +307,7 @@ th{background:#111e35;color:#91a6ca}td{color:#c7d4ee}th,td{border-color:#263654}
             </div>
           </div>
           <div class="actions">
-            <button data-jump="content">+ Publish Personal Page item</button>
+            <button data-jump="content">+ Publish Creator Hub item</button>
             <button class="secondary" data-jump="branding">Change Browser & Dashboard Logo</button>
             <button class="secondary" data-jump="browser">Customize Browser Theme</button>
             <button class="secondary" data-jump="updates">Push Release Update</button>
@@ -287,9 +321,9 @@ th{background:#111e35;color:#91a6ca}td{color:#c7d4ee}th,td{border-color:#263654}
       <section class="section" id="sec-content">
         <div class="pagehead">
           <div>
-            <h1>Personal Page & Games Manager</h1>
+            <h1>Creator Hub & Content Publishing</h1>
             <p>Publish items to your browser Personal Page. This section does not change the installed browser version.</p>
-            <div class="note">Separate systems: Personal Page publishing updates only /public/creatorHub/items. Browser version and release metadata are managed separately in Browser Update Manager.</div>
+            <div class="note">Separate systems: Creator Hub publishing updates only /public/creatorHub/items. Browser version and release metadata are managed separately in Browser Update Manager.</div>
           </div>
           <span class="tag">PERSONAL PAGE PUBLISHING</span>
         </div>
@@ -312,7 +346,7 @@ th{background:#111e35;color:#91a6ca}td{color:#c7d4ee}th,td{border-color:#263654}
                 <option value="video">Video</option>
                 <option value="tool">Tool</option>
                 <option value="social">Social</option>
-                <option value="other">Other</option>
+                <option value="image">Image / Wallpaper</option><option value="document">Document / File</option><option value="text">Note / Text</option><option value="other">Other</option>
               </select>
             </div>
             <div class="field">
@@ -331,7 +365,7 @@ th{background:#111e35;color:#91a6ca}td{color:#c7d4ee}th,td{border-color:#263654}
               </div>
               <div class="field">
                 <label>Select file (maximum 90 MB)</label>
-                <input id="contentFile" type="file" accept=".apk,.zip,.html,.htm,.png,.jpg,.jpeg,.webp,.gif,.mp4,.pdf,.json,.txt">
+                <input id="contentFile" type="file" accept=".apk,.aab,.zip,.html,.htm,.png,.jpg,.jpeg,.webp,.gif,.mp4,.webm,.mov,.mp3,.pdf,.json,.txt">
               </div>
             </div>
             <div class="actions">
@@ -409,6 +443,62 @@ th{background:#111e35;color:#91a6ca}td{color:#c7d4ee}th,td{border-color:#263654}
         </div>
       </section>
 
+      <!-- NOTIFICATIONS & BROADCAST -->
+      <section class="section" id="sec-notifications">
+        <div class="pagehead"><div><h1>Notifications & Broadcast</h1><p>Publish worldwide notices to the single notification bell inside SATYAM OS.</p></div><span class="tag">GLOBAL BROADCAST</span></div>
+        <div class="panel">
+          <h2>Compose notification</h2><p class="sub">All published notices are visible to browser users. Use Creator Hub for complete apps, games, images and videos.</p>
+          <div class="grid2" style="margin-top:14px">
+            <div class="field"><label>Title *</label><input id="noticeTitle" maxlength="120" placeholder="New update available"></div>
+            <div class="field"><label>Link label</label><input id="noticeLinkLabel" maxlength="40" placeholder="Open link"></div>
+          </div>
+          <div class="field" style="margin-top:12px"><label>Message / custom note *</label><textarea id="noticeMessage" maxlength="1200" placeholder="Write your announcement..."></textarea></div>
+          <div class="field" style="margin-top:12px"><label>Optional HTTPS link</label><input id="noticeUrl" type="url" placeholder="https://example.com"></div>
+          <div class="actions"><button id="publishNoticeBtn">Publish worldwide</button><span class="sub">Target: all browser users</span></div><div id="noticeStatus" class="status"></div>
+        </div>
+        <div class="panel"><div class="panelhead"><div><h2>Published notifications</h2><p class="sub">Hide or permanently delete a notice from the browser bell.</p></div></div><div id="notificationsTable" class="tablewrap"><div class="empty">Loading notifications…</div></div></div>
+      </section>
+
+      <!-- MANUAL PREMIUM CONTROL -->
+      <section class="section" id="sec-premium">
+        <div class="pagehead"><div><h1>Premium Access Control</h1><p>You decide manually who is Premium. This section does not process purchases or payments.</p></div><span class="tag pin">OWNER CONTROLLED</span></div>
+        <div class="panel">
+          <h2>Premium restriction switch</h2><p class="sub">When OFF, all users can access every feature. When ON, only selected features are restricted to users on your Premium list.</p>
+          <label class="checkrow" style="margin-top:13px"><input type="checkbox" id="premiumMasterEnable"> Enable Premium restrictions</label>
+          <div class="grid3" id="premiumFeatureGrid" style="margin-top:13px">
+            <label class="checkrow"><input type="checkbox" data-premium-feature="downloads"> Downloads</label>
+            <label class="checkrow"><input type="checkbox" data-premium-feature="bookmarks"> Bookmarks</label>
+            <label class="checkrow"><input type="checkbox" data-premium-feature="history"> History</label>
+            <label class="checkrow"><input type="checkbox" data-premium-feature="games"> Games Arcade</label>
+            <label class="checkrow"><input type="checkbox" data-premium-feature="privacy_centre"> Privacy Centre</label>
+            <label class="checkrow"><input type="checkbox" data-premium-feature="appearance"> Appearance</label>
+            <label class="checkrow"><input type="checkbox" data-premium-feature="split_view"> Split View</label>
+            <label class="checkrow"><input type="checkbox" data-premium-feature="picture_in_picture"> Picture-in-Picture</label>
+            <label class="checkrow"><input type="checkbox" data-premium-feature="calculator"> Calculator</label>
+            <label class="checkrow"><input type="checkbox" data-premium-feature="qr_scanner"> QR Scanner</label>
+            <label class="checkrow"><input type="checkbox" data-premium-feature="system_monitor"> System Monitor</label>
+            <label class="checkrow"><input type="checkbox" data-premium-feature="private_vault"> Private Vault</label>
+            <label class="checkrow"><input type="checkbox" data-premium-feature="code_studio"> Code Studio</label>
+            <label class="checkrow"><input type="checkbox" data-premium-feature="proxy"> Browser Proxy</label>
+            <label class="checkrow"><input type="checkbox" data-premium-feature="speed_test"> Speed Test</label>
+            <label class="checkrow"><input type="checkbox" data-premium-feature="reader_mode"> Reader Mode</label>
+            <label class="checkrow"><input type="checkbox" data-premium-feature="translate_page"> Translate Page</label>
+          </div>
+          <div class="actions"><button id="savePremiumControlsBtn">Save Premium restrictions</button></div><div id="premiumControlsStatus" class="status"></div>
+        </div>
+        <div class="panel">
+          <h2>Add / update a Premium user</h2><p class="sub">Enter the Firebase UID of the account you have manually approved. No payment or expiry logic is involved.</p>
+          <div class="grid3" style="margin-top:12px">
+            <div class="field"><label>Firebase UID *</label><input id="premiumUid" maxlength="128" placeholder="Firebase user UID"></div>
+            <div class="field"><label>Display name</label><input id="premiumName" maxlength="100" placeholder="User name"></div>
+            <div class="field"><label>Email (optional)</label><input id="premiumEmail" type="email" maxlength="160" placeholder="user@example.com"></div>
+          </div>
+          <div class="actions"><button id="savePremiumUserBtn">Add to Premium list</button></div><div id="premiumUserStatus" class="status"></div>
+        </div>
+        <div class="panel"><h2>Premium users</h2><div id="premiumUsersTable" class="tablewrap"><div class="empty">Loading Premium users…</div></div></div>
+        <div class="panel"><h2>Incoming Premium requests</h2><p class="sub">Requests show the account UID, display name, email, message and submitted time. Approve or dismiss each request manually.</p><div id="premiumRequestsTable" class="tablewrap"><div class="empty">Loading Premium requests…</div></div></div>
+      </section>
+
       <!-- 3. BROWSER SETTINGS + LIVE PHONE PREVIEW -->
       <section class="section" id="sec-browser">
         <div class="pagehead">
@@ -428,10 +518,7 @@ th{background:#111e35;color:#91a6ca}td{color:#c7d4ee}th,td{border-color:#263654}
                 <label>Browser name</label>
                 <input id="browserName" placeholder="Satyam OS">
               </div>
-              <div class="field">
-                <label>Homepage URL</label>
-                <input id="homepageUrl" type="url" placeholder="https://www.google.com">
-              </div>
+              
               <div class="field">
                 <label>Default search engine</label>
                 <select id="defaultSearchEngine">
@@ -479,6 +566,10 @@ th{background:#111e35;color:#91a6ca}td{color:#c7d4ee}th,td{border-color:#263654}
               <input id="maintenanceMessage" placeholder="Satyam OS is upgrading servers. Back shortly!">
             </div>
 
+            <div class="grid2" style="margin-top:14px">
+              <div class="field"><label>Admin YouTube channel URL (optional)</label><input id="youtubeLink" type="url" placeholder="https://www.youtube.com/@yourchannel"></div>
+              <div class="field"><label>Admin Instagram profile URL (optional)</label><input id="instagramLink" type="url" placeholder="https://www.instagram.com/yourname/"></div>
+            </div>
             <div class="actions">
               <button id="saveConfigBtn">Publish browser settings</button>
               <button class="secondary" id="reloadConfigBtn">Reset to cloud values</button>
@@ -616,7 +707,7 @@ th{background:#111e35;color:#91a6ca}td{color:#c7d4ee}th,td{border-color:#263654}
         <div class="pagehead">
           <div>
             <h1>Browser Update Manager</h1>
-            <p class="sub">Controls release metadata and update links only. Publishing a Personal Page item never changes this release record. This dashboard does not compile an APK.</p>
+            <p class="sub">Controls release metadata and update links only. Publishing a Creator Hub item never changes this release record. This dashboard does not compile an APK.</p>
             <p>Push version notes, force-update minimums, and APK download links.</p>
           </div>
         </div>
@@ -753,6 +844,9 @@ let editingKey = null;
 let cloudConfig = {};
 let uiSettings = {};
 let currentDevices = {};
+let currentNotifications = {};
+let currentPremiumUsers = {};
+let currentPremiumRequests = {};
 let listenersAttached = false;
 
 function msg(id, t) { $(id).textContent = t; }
@@ -779,7 +873,9 @@ function go(section) {
   document.querySelectorAll('[data-section]').forEach(b => b.classList.toggle('active', b.dataset.section === section));
   const titles = {
     overview: 'Overview',
-    content: 'Personal Page & Games',
+    content: 'Creator Hub & Content',
+  notifications: 'Notifications & Broadcast',
+  premium: 'Premium Access',
     browser: 'Browser Customizer',
     branding: 'Logo & Branding',
     ui: 'Dashboard Customizer',
@@ -796,7 +892,7 @@ document.querySelectorAll('[data-jump]').forEach(b => b.addEventListener('click'
 $('menuBtn').onclick = () => $('sidebar').classList.toggle('open');
 
 function applyLogos() {
-  const brandLogo = uiSettings.customLogo || cloudConfig.logoUrl || (cloudConfig.branding && cloudConfig.branding.logoUrl) || 'https://raw.githubusercontent.com/allinone11012011-dot/satyam-os-android/main/app/src/main/res/mipmap-nodpi/ic_launcher.webp';
+  const brandLogo = uiSettings.customLogo || cloudConfig.logoUrl || (cloudConfig.branding && cloudConfig.branding.logoUrl) || 'https://raw.githubusercontent.com/allinone11012011-dot/satyam-os-dashboard/main/assets/satyam-os-logo.webp';
   const name = uiSettings.dashTitle || cloudConfig.browserName || 'Satyam OS';
   const letter = (name.trim()[0] || 'S').toUpperCase();
 
@@ -909,13 +1005,16 @@ function startRealtimeSync() {
     const u = c.update || {};
 
     $('browserName').value = c.browserName || 'Satyam OS';
-    $('homepageUrl').value = c.homepageUrl || 'https://www.google.com';
     $('defaultSearchEngine').value = c.defaultSearchEngine || 'Google';
     $('customSearchUrl').value = c.customSearchUrl || '';
     $('accentColor').value = t.accentColor || '#315ee8';
     $('backgroundColor').value = t.backgroundColor || '#ffffff';
     $('themeMode').value = t.mode || 'light';
     $('browserAnnouncement').value = c.announcement || '';
+    $('youtubeLink').value = c.socialLinks && c.socialLinks.youtube || '';
+    $('instagramLink').value = c.socialLinks && c.socialLinks.instagram || '';
+    $('premiumMasterEnable').checked = !!(c.premiumControls && c.premiumControls.enabled);
+    document.querySelectorAll('[data-premium-feature]').forEach(el => { el.checked = !!(c.premiumControls && c.premiumControls.features && c.premiumControls.features[el.dataset.premiumFeature]); });
     $('maintenanceMode').checked = !!c.maintenanceMode;
     $('maintenanceMessage').value = c.maintenanceMessage || '';
 
@@ -971,6 +1070,19 @@ function startRealtimeSync() {
     $('uiAccentColor').value = uiSettings.accentColor || '#315ee8';
     $('uiSidebarColor').value = uiSettings.sidebarColor || '#101a31';
     applyDashboardTheme();
+  });
+
+  db.ref('public/notifications').on('value', snap => {
+    currentNotifications = snap.val() || {};
+    renderNotifications();
+  });
+  db.ref('owner/premiumUsers').on('value', snap => {
+    currentPremiumUsers = snap.val() || {};
+    renderPremiumUsers();
+  });
+  db.ref('premiumRequests').on('value', snap => {
+    currentPremiumRequests = snap.val() || {};
+    renderPremiumRequests();
   });
 
   db.ref('devices').on('value', snap => {
@@ -1069,6 +1181,30 @@ function renderItems() {
   root.replaceChildren(table);
 }
 
+
+function makeCell(row, value){const td=document.createElement('td');td.textContent=String(value??'');row.append(td);return td}
+function renderNotifications(){
+ const root=$('notificationsTable');if(!root)return;const rows=Object.entries(currentNotifications).sort((a,b)=>(Number(b[1]?.publishedAt)||0)-(Number(a[1]?.publishedAt)||0));
+ if(!rows.length){root.innerHTML='<div class="empty">No notifications published yet.</div>';return}
+ const table=document.createElement('table');table.innerHTML='<thead><tr><th>TITLE / MESSAGE</th><th>LINK</th><th>STATUS</th><th>PUBLISHED</th><th>ACTION</th></tr></thead>';const body=document.createElement('tbody');
+ rows.forEach(([id,n])=>{const tr=document.createElement('tr');const td=makeCell(tr,n.title||'Untitled');td.append(document.createElement('br'));const small=document.createElement('small');small.textContent=String(n.message||'').slice(0,160);td.append(small);makeCell(tr,n.url||'—');makeCell(tr,n.status||'published');makeCell(tr,fmtTime(n.publishedAt));const act=makeCell(tr,'');const hide=document.createElement('button');hide.className='outline sm';hide.textContent=n.status==='unpublished'?'Republish':'Hide';hide.onclick=()=>db.ref('public/notifications/'+id).update({status:n.status==='unpublished'?'published':'unpublished',updatedAt:Date.now()});const del=document.createElement('button');del.className='danger sm';del.style.marginLeft='6px';del.textContent='Delete';del.onclick=()=>{if(confirm('Delete this notification?'))db.ref('public/notifications/'+id).remove()};act.append(hide,del);body.append(tr)});
+ table.append(body);root.replaceChildren(table);
+}
+function renderPremiumUsers(){
+ const root=$('premiumUsersTable');if(!root)return;const rows=Object.entries(currentPremiumUsers);
+ if(!rows.length){root.innerHTML='<div class="empty">No users have been manually granted Premium yet.</div>';return}
+ const table=document.createElement('table');table.innerHTML='<thead><tr><th>USER</th><th>FIREBASE UID</th><th>STATUS</th><th>ACTION</th></tr></thead>';const body=document.createElement('tbody');
+ rows.forEach(([uid,u])=>{const tr=document.createElement('tr');const name=makeCell(tr,u.displayName||u.name||'User');name.append(document.createElement('br'));const em=document.createElement('small');em.textContent=u.email||'';name.append(em);makeCell(tr,uid);makeCell(tr,u.active===false?'Inactive':'Premium');const act=makeCell(tr,'');const btn=document.createElement('button');btn.className='danger sm';btn.textContent='Remove Premium';btn.onclick=async()=>{if(!confirm('Remove Premium access for this user?'))return;try{await Promise.all([db.ref('owner/premiumUsers/'+uid).remove(),db.ref('public/premiumStatus/'+uid).set({active:false,updatedAt:Date.now()})]);msg('premiumUserStatus','Premium status removed for '+uid)}catch(e){msg('premiumUserStatus','Could not update Premium status: '+e.message)}};act.append(btn);body.append(tr)});
+ table.append(body);root.replaceChildren(table);
+}
+function renderPremiumRequests(){
+ const root=$('premiumRequestsTable');if(!root)return;const rows=Object.entries(currentPremiumRequests).filter(([id,r])=>r&&r.status==='pending').sort((a,b)=>(Number(b[1].createdAt)||0)-(Number(a[1].createdAt)||0));
+ if(!rows.length){root.innerHTML='<div class="empty">There are no pending Premium access requests.</div>';return}
+ const table=document.createElement('table');table.innerHTML='<thead><tr><th>REQUESTER</th><th>UID</th><th>NOTE</th><th>TIME</th><th>ACTION</th></tr></thead>';const body=document.createElement('tbody');
+ rows.forEach(([id,r])=>{const tr=document.createElement('tr');const user=makeCell(tr,r.displayName||'Google account');user.append(document.createElement('br'));const mail=document.createElement('small');mail.textContent=r.email||'';user.append(mail);makeCell(tr,r.uid||'—');makeCell(tr,r.note||'—');makeCell(tr,fmtTime(r.createdAt));const act=makeCell(tr,'');const approve=document.createElement('button');approve.className='sm';approve.textContent='Approve Premium';approve.onclick=async()=>{const uid=String(r.uid||'');if(!/^[A-Za-z0-9_-]{10,128}$/.test(uid)){alert('This request has an invalid UID.');return}try{const data={displayName:String(r.displayName||'').slice(0,100),email:String(r.email||'').slice(0,160),active:true,grantedAt:Date.now(),sourceRequest:id};await Promise.all([db.ref('owner/premiumUsers/'+uid).set(data),db.ref('public/premiumStatus/'+uid).set({active:true,updatedAt:Date.now()}),db.ref('premiumRequests/'+id).update({status:'approved',reviewedAt:Date.now()}),db.ref('premiumRequestState/'+uid+'/pendingRequestId').remove()]);msg('premiumUserStatus','Premium manually approved for '+uid)}catch(e){msg('premiumUserStatus','Approval failed: '+e.message)}};const dismiss=document.createElement('button');dismiss.className='danger sm';dismiss.style.marginLeft='6px';dismiss.textContent='Dismiss';dismiss.onclick=async()=>{try{await Promise.all([db.ref('premiumRequests/'+id).update({status:'dismissed',reviewedAt:Date.now()}),db.ref('premiumRequestState/'+r.uid+'/pendingRequestId').remove()])}catch(e){alert('Dismiss failed: '+e.message)}};act.append(approve,dismiss);body.append(tr)});
+ table.append(body);root.replaceChildren(table);
+}
+
 function renderBrowserDownloads() {
   const root = $('browserDownloadsTable');
   if (!root) return;
@@ -1157,6 +1293,36 @@ function resetItemForm() {
 }
 
 $('cancelEditBtn').onclick = resetItemForm;
+$('publishNoticeBtn').onclick = async () => {
+ try {
+  const title=$('noticeTitle').value.trim(), message=$('noticeMessage').value.trim(), url=$('noticeUrl').value.trim();
+  if(!title||!message) throw Error('Enter both a title and message.');
+  if(title.length>120||message.length>1200) throw Error('Notification text is too long.');
+  if(url&&!validHttps(url)) throw Error('The notification link must use HTTPS.');
+  const id=slug(title)+'-'+Date.now();
+  await db.ref('public/notifications/'+id).set({title,message,url,linkLabel:$('noticeLinkLabel').value.trim().slice(0,40),target:'all',status:'published',publishedAt:Date.now(),createdBy:auth.currentUser?.uid||''});
+  $('noticeTitle').value='';$('noticeMessage').value='';$('noticeUrl').value='';$('noticeLinkLabel').value='';
+  msg('noticeStatus','Notification published to all SATYAM OS users.');
+ } catch(e){msg('noticeStatus','Publish failed: '+e.message)}
+};
+$('savePremiumControlsBtn').onclick = async () => {
+ try {
+  const features={};document.querySelectorAll('[data-premium-feature]').forEach(el=>{if(el.checked)features[el.dataset.premiumFeature]=true});
+  await db.ref('public/config/premiumControls').set({enabled:$('premiumMasterEnable').checked,features,updatedAt:Date.now()});
+  msg('premiumControlsStatus','Premium restriction settings saved.'); 
+ } catch(e){msg('premiumControlsStatus','Save failed: '+e.message)}
+};
+$('savePremiumUserBtn').onclick = async () => {
+ try {
+  const uid=$('premiumUid').value.trim(), displayName=$('premiumName').value.trim(), email=$('premiumEmail').value.trim();
+  if(!/^[A-Za-z0-9_-]{10,128}$/.test(uid)) throw Error('Enter a valid Firebase UID.');
+  if(email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) throw Error('Enter a valid email address.');
+  const data={displayName:displayName.slice(0,100),email:email.slice(0,160),active:true,grantedAt:Date.now(),grantedBy:auth.currentUser?.uid||''};
+  await Promise.all([db.ref('owner/premiumUsers/'+uid).set(data),db.ref('public/premiumStatus/'+uid).set({active:true,updatedAt:Date.now()})]);
+  $('premiumUid').value='';$('premiumName').value='';$('premiumEmail').value='';
+  msg('premiumUserStatus','Premium access granted manually.');
+ } catch(e){msg('premiumUserStatus','Could not add user: '+e.message)}
+};
 $('searchItems').oninput = renderItems;
 $('filterType').onchange = renderItems;
 $('filterStatus').onchange = renderItems;
@@ -1211,14 +1377,17 @@ $('publishItemBtn').onclick = async () => {
     const url = $('itemUrl').value.trim();
     const thumb = $('itemThumb').value.trim();
     if (!title) throw Error('Enter a title.');
-    if (!validHttps(url)) throw Error('Enter a valid HTTPS URL.');
+    const type = $('itemType').value;
+    if (!['text','note'].includes(type) && !validHttps(url)) throw Error('Enter a valid HTTPS URL for this content type.');
+    if (['text','note'].includes(type) && !url && !$('itemDescription').value.trim()) throw Error('Add the note text in the description field.');
+    if (url && !validHttps(url)) throw Error('Destination URL must be HTTPS.');
     if (thumb && !validHttps(thumb)) throw Error('Thumbnail URL must be HTTPS.');
 
     const data = {
       title,
-      type: $('itemType').value,
+      type,
       category: $('itemCategory').value.trim(),
-      url,
+      url: url || '',
       thumb,
       order: Number($('itemOrder').value) || 10,
       badge: $('itemBadge').value.trim(),
@@ -1243,9 +1412,13 @@ $('publishItemBtn').onclick = async () => {
 
 $('saveConfigBtn').onclick = async () => {
   try {
-    const home = $('homepageUrl').value.trim();
-    if (!validHttps(home)) throw Error('Homepage must be a valid HTTPS URL.');
     const custom = $('customSearchUrl').value.trim();
+    const youtube = $('youtubeLink').value.trim(), instagram = $('instagramLink').value.trim();
+    if (youtube && (!validHttps(youtube) || !/(^|\\.)youtube\\.com$|(^|\\.)youtu\\.be$/i.test(new URL(youtube).hostname))) throw Error('YouTube URL must be youtube.com or youtu.be.');
+    if (instagram && (!validHttps(instagram) || !/(^|\\.)instagram\\.com$/i.test(new URL(instagram).hostname))) throw Error('Instagram URL must be instagram.com.');
+    const youtube = $('youtubeLink').value.trim(), instagram = $('instagramLink').value.trim();
+    if (youtube && (!validHttps(youtube) || !/(^|\.)youtube\.com$|(^|\.)youtu\.be$/i.test(new URL(youtube).hostname))) throw Error('YouTube URL must belong to youtube.com or youtu.be.');
+    if (instagram && (!validHttps(instagram) || !/(^|\.)instagram\.com$/i.test(new URL(instagram).hostname))) throw Error('Instagram URL must belong to instagram.com.');
     if ($('defaultSearchEngine').value === 'Custom' && (!custom.includes('{query}') || !validHttps(custom))) {
       throw Error('Custom search URL must be HTTPS and contain {query}.');
     }
@@ -1257,11 +1430,14 @@ $('saveConfigBtn').onclick = async () => {
 
     await db.ref('public/config').update({
       browserName: $('browserName').value.trim() || 'Satyam OS',
-      homepageUrl: home,
       defaultSearchEngine: $('defaultSearchEngine').value,
       customSearchUrl: custom,
       searchEngines: oldEngines,
       announcement: $('browserAnnouncement').value.trim(),
+      socialLinks: {
+        youtube: $('youtubeLink').value.trim(),
+        instagram: $('instagramLink').value.trim()
+      },
       maintenanceMode: $('maintenanceMode').checked,
       maintenanceMessage: $('maintenanceMessage').value.trim(),
       theme: {
