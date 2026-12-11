@@ -172,6 +172,7 @@ body{background:radial-gradient(ellipse at 12% 8%,rgba(45,83,218,.24),transparen
 .sidebar{background:linear-gradient(180deg,rgba(5,12,34,.88),rgba(8,15,39,.76))!important;border-right:1px solid rgba(98,183,255,.22);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px)}
 .brandmark{background:linear-gradient(140deg,rgba(22,205,241,.2),rgba(106,60,206,.25))!important;border:1px solid rgba(122,211,255,.4);box-shadow:0 0 24px rgba(53,171,255,.16)}
 .brandmark img{object-fit:contain!important;padding:3px;background:rgba(5,12,34,.28)}
+.avatar img{display:block;width:100%;height:100%;object-fit:contain;padding:2px;border-radius:inherit}
 #loginLogoMark{width:190px;height:72px;border-radius:14px;margin:0 auto 14px;background:rgba(5,12,34,.3)!important}
 #loginLogoMark img{object-fit:contain!important;padding:4px}
 .topbar{background:rgba(8,17,44,.68)!important;color:#edf6ff;border-bottom:1px solid rgba(116,178,255,.2);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px)}
@@ -785,6 +786,7 @@ th{background:rgba(19,39,82,.7)!important;color:#a9c7ee!important}td{color:#d4e2
               <p class="sub">When your Android browser writes its device ID on startup, you can inspect or toggle access here.</p>
             </div>
           </div>
+          <div id="deviceStatus" class="status" role="status"></div>
           <div id="devicesTable" class="tablewrap">
             <div class="empty">No devices registered in Firebase yet.</div>
           </div>
