@@ -322,15 +322,15 @@ th{background:rgba(19,39,82,.7)!important;color:#a9c7ee!important}td{color:#d4e2
         <div class="pagehead">
           <div>
             <h1>Creator Hub & Content Publishing</h1>
-            <p>Publish items to your browser Personal Page. This section does not change the installed browser version.</p>
+            <p>Publish items to your browser Creator Hub. This section does not change the installed browser version.</p>
             <div class="note">Separate systems: Creator Hub publishing updates only /public/creatorHub/items. Browser version and release metadata are managed separately in Browser Update Manager.</div>
           </div>
-          <span class="tag">PERSONAL PAGE PUBLISHING</span>
+          <span class="tag">CREATOR HUB PUBLISHING</span>
         </div>
 
         <div class="panel">
-          <h2 id="itemFormTitle">Publish to Personal Page</h2>
-          <p class="sub">Changes appear immediately in your browser's Personal Page feed. Upload a file to your private upload gateway. The returned GitHub Release URL can be published here. Uploading content does not change the browser version.</p>
+          <h2 id="itemFormTitle">Publish to Creator Hub</h2>
+          <p class="sub">Changes appear immediately in your browser's Creator Hub feed. Upload a file to your private upload gateway. The returned GitHub Release URL can be published here. Uploading content does not change the browser version.</p>
 
           <div class="grid3" style="margin-top:15px">
             <div class="field">
@@ -407,7 +407,7 @@ th{background:rgba(19,39,82,.7)!important;color:#a9c7ee!important}td{color:#d4e2
           </div>
 
           <div class="actions">
-            <button id="publishItemBtn">Publish to Personal Page</button>
+            <button id="publishItemBtn">Publish to Creator Hub</button>
             <button id="cancelEditBtn" class="outline hidden">Cancel edit</button>
           </div>
           <div id="contentStatus" class="status"></div>
@@ -798,7 +798,7 @@ th{background:rgba(19,39,82,.7)!important;color:#a9c7ee!important}td{color:#d4e2
 
         <div class="panel">
           <h2>Cloud JSON Backup & Restore</h2>
-          <p class="sub">Download a complete snapshot of your browser config, branding, and Personal Page items.</p>
+          <p class="sub">Download a complete snapshot of your browser config, branding, and Creator Hub items.</p>
           <div class="actions">
             <button id="exportJsonBtn">Export Full Backup (.json)</button>
             <label class="outline" style="padding:10px 14px;border-radius:10px;font-weight:650;cursor:pointer">
@@ -994,7 +994,7 @@ function updateLivePreview() {
     .slice(0, 6);
 
   if (!items.length) {
-    grid.innerHTML = `<div style="grid-column:1/-1;font-size:11px;opacity:.6;padding:12px 0">Publish items in Personal Page to see them here.</div>`;
+    grid.innerHTML = `<div style="grid-column:1/-1;font-size:11px;opacity:.6;padding:12px 0">Publish items in Creator Hub to see them here.</div>`;
     return;
   }
 
@@ -1134,7 +1134,7 @@ function renderItems() {
   $('libCount').textContent = entries.length;
 
   if (!entries.length) {
-    root.innerHTML = '<div class="empty">No matching Personal Page items found.</div>';
+    root.innerHTML = '<div class="empty">No matching Creator Hub items found.</div>';
     return;
   }
 
@@ -1274,7 +1274,7 @@ function renderDevices() {
 
 function startEdit(key, it) {
   editingKey = key;
-  $('itemFormTitle').textContent = 'Edit Personal Page item';
+  $('itemFormTitle').textContent = 'Edit Creator Hub item';
   $('itemTitle').value = it.title || '';
   $('itemType').value = it.type || 'other';
   $('itemCategory').value = it.category || '';
@@ -1292,7 +1292,7 @@ function startEdit(key, it) {
 
 function resetItemForm() {
   editingKey = null;
-  $('itemFormTitle').textContent = 'Publish to Personal Page';
+  $('itemFormTitle').textContent = 'Publish to Creator Hub';
   $('itemTitle').value = '';
   $('itemType').value = 'game';
   $('itemCategory').value = '';
@@ -1302,7 +1302,7 @@ function resetItemForm() {
   $('itemBadge').value = '';
   $('itemFeatured').checked = false;
   $('itemDescription').value = '';
-  $('publishItemBtn').textContent = 'Publish to Personal Page';
+  $('publishItemBtn').textContent = 'Publish to Creator Hub';
   $('cancelEditBtn').classList.add('hidden');
 }
 
