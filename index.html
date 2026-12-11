@@ -854,6 +854,14 @@ function esc(v) { return String(v ?? '').replace(/[&<>\"']/g, c => ({'&':'&amp;'
 function validHttps(v) {
   try { return new URL(v).protocol === 'https:'; } catch (e) { return false; }
 }
+function validSocialUrl(value, allowedHosts) {
+  if (!value) return true;
+  try {
+    const u = new URL(value);
+    const host = u.hostname.toLowerCase();
+    return u.protocol === 'https:' && allowedHosts.some(domain => host === domain || host.endsWith('.' + domain));
+  } catch (_) { return false; }
+}
 function slug(v) {
   return v.trim().toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 48) || 'item';
 }
@@ -874,8 +882,8 @@ function go(section) {
   const titles = {
     overview: 'Overview',
     content: 'Creator Hub & Content',
-  notifications: 'Notifications & Broadcast',
-  premium: 'Premium Access',
+    notifications: 'Notifications & Broadcast',
+    premium: 'Premium Access',
     browser: 'Browser Customizer',
     branding: 'Logo & Branding',
     ui: 'Dashboard Customizer',
@@ -1414,11 +1422,8 @@ $('saveConfigBtn').onclick = async () => {
   try {
     const custom = $('customSearchUrl').value.trim();
     const youtube = $('youtubeLink').value.trim(), instagram = $('instagramLink').value.trim();
-    if (youtube && (!validHttps(youtube) || !/(^|\\.)youtube\\.com$|(^|\\.)youtu\\.be$/i.test(new URL(youtube).hostname))) throw Error('YouTube URL must be youtube.com or youtu.be.');
-    if (instagram && (!validHttps(instagram) || !/(^|\\.)instagram\\.com$/i.test(new URL(instagram).hostname))) throw Error('Instagram URL must be instagram.com.');
-    const youtube = $('youtubeLink').value.trim(), instagram = $('instagramLink').value.trim();
-    if (youtube && (!validHttps(youtube) || !/(^|\.)youtube\.com$|(^|\.)youtu\.be$/i.test(new URL(youtube).hostname))) throw Error('YouTube URL must belong to youtube.com or youtu.be.');
-    if (instagram && (!validHttps(instagram) || !/(^|\.)instagram\.com$/i.test(new URL(instagram).hostname))) throw Error('Instagram URL must belong to instagram.com.');
+    if (!validSocialUrl(youtube, ['youtube.com','youtu.be'])) throw Error('YouTube URL must belong to youtube.com or youtu.be.');
+    if (!validSocialUrl(instagram, ['instagram.com'])) throw Error('Instagram URL must belong to instagram.com.');
     if ($('defaultSearchEngine').value === 'Custom' && (!custom.includes('{query}') || !validHttps(custom))) {
       throw Error('Custom search URL must be HTTPS and contain {query}.');
     }
